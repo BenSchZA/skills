@@ -9,6 +9,7 @@ Mutation testing also reveals unstated requirements. Each surviving mutant force
 1. Pick one load-bearing claim from the ledger and the evidence that supports it.
 2. Brief an adversary. Use a separate agent with no stake in the claim. Give it the claim in plain words, the implementation files, and the command that runs the evidence. Do not give it the proof or your reasons for believing the claim holds. Ask it to return each mutant as a diff and one sentence on how the mutant breaks the claim.
 3. Ask for mutants of these kinds, in this order:
+   - Trivial or do-nothing behaviour: return a constant, skip the action, or reject every input so safety holds with no useful progress.
    - Behaviour the claim forbids but the evidence never exercises: a branch, a state, an ordering, or an input class no case reaches.
    - Off-by-one and boundary changes: `<` to `≤`, inclusive to exclusive, first to last, stable to unstable order.
    - Dropped or extra effects: a write, an event, a notification, or a cleanup that never happens, or an unintended change to unrelated state.

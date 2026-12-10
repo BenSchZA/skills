@@ -46,14 +46,16 @@ Rungs run from strongest to weakest. Use the matching verb in documentation.
 
 Compiled evaluation (`native_decide`, `#eval`, `#guard`, `lake exe`) belongs on rung 3, 4, or 5 depending on whether it enumerates the full finite domain, samples generated inputs, or checks fixed examples. It trusts the compiler and every `extern` or `implemented_by` definition it reaches.
 
-Grade a compound claim at its lowest rung. A theorem about a model proves a fact about the model. The step from model to system sits on its own rung: rung 4 if differential tests connect them, rung 5 if conformance examples connect them, or rung 6 if prose connects them. A bounded proof covers its stated bound; extending it to unbounded inputs is a separate link.
+Grade a compound claim at its lowest rung. A theorem about a model proves a fact about the model. The step from model to system sits on its own rung: rung 4 if differential tests connect them, rung 5 if conformance examples connect them, or rung 6 if prose connects them.
+
+A bounded proof covers its stated bound; extending it to unbounded inputs is a separate link. Another model's approval, a self-review pass, or high token spend sits on rung 6.
 
 ## Write mode
 
 1. State the claim first in plain words. Write the sentence a reader will rely on before you write any prover code. Name what a buggy implementation would do and confirm that the claim forbids it.
-2. Write the statement and review it before the proof. Check it against [the failure modes](references/failure-modes.md), starting with vacuity, self-reference, and weakening. Prove a non-vacuity witness (an inhabitant of the hypotheses, or a run where the guarded case occurs) and confirm a negative example fails the conclusion.
+2. Write the statement and review it before the proof. Check it against [the failure modes](references/failure-modes.md), starting with vacuity, self-reference, and weakening. Prove a non-vacuity witness (an inhabitant of the hypotheses, or a run where the guarded case occurs) and confirm a negative example fails the conclusion. Have a human who owns the system review each load-bearing claim alongside its elaborated theorem statement.
 3. Prove against the definitions that run. Avoid restating the implementation in a separate specification, because a copied specification proves only that the code equals itself. If the runtime implementation is in another language, tie the model to it through extraction, refinement, or differential testing, and record that link in the ledger.
-4. Treat a stuck proof as a signal about the statement. Test the statement for counterexamples (with `#eval`, fuzzing, or a small-scope search) before you add hypotheses or weaken the conclusion. Record each added hypothesis as a new assumption in the ledger.
+4. Treat a stuck proof as a signal about the statement or the model. Test the statement for counterexamples (with `#eval`, fuzzing, or a small-scope search) first. If no counterexample appears, check whether the model's data structure or recursion order fights the prover's induction rules before you add hypotheses or weaken the conclusion. Record each added hypothesis as a new assumption in the ledger.
 5. Run [the mutation audit](references/mutation-audit.md) for every load-bearing claim. A claim is load-bearing if documentation, a downstream system, or a release decision depends on it.
 6. Record the trust base. Run [the Lean checklist](references/lean.md) (or the equivalent trust-base checks for another prover) and list every axiom, `extern`, `implemented_by`, `partial`, solver, and generator that the evidence reaches.
 7. Label the claim at its rung. Write the documentation sentence using the verb from the evidence ladder. Finish the task once every new or changed claim has a ledger row and its documentation verb matches its rung.
@@ -84,3 +86,4 @@ Before you accept an agent's report that it proved or verified something, verify
 - The diff introduces no `sorry`, `admit`, new `axiom`, `unsafe`, `native_decide`, `implemented_by`, `extern`, `partial`, `debug.skipKernelTC`, custom elaborator, macro, or `set_option` change without a ledger row.
 - The agent did not combine tests, greps, and static analysis and report the result as a proof.
 - The agent did not alter the implementation, specification, or golden files to make a proof or check pass.
+- Every claimed prover limitation ("the prover cannot express or prove X") has a minimal reproducer or a verified citation in the prover's documentation before you accept a downgrade or axiom.

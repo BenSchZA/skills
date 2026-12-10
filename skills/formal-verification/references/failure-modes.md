@@ -25,6 +25,13 @@ The statement holds for the intended implementation and for many wrong ones, or 
 - Example: a specification matches only on the return type, accepts the empty string as an "authorised second nurse", or checks the updated field without proving that other fields stayed unchanged.
 - Check: write the simplest wrong implementation that satisfies the statement, and test a negative example against the conclusion. If a plausible wrong implementation passes, strengthen the statement.
 
+### Safety without progress
+
+The specification forbids bad states without requiring useful behaviour, so a trivial or do-nothing implementation satisfies it.
+
+- Example: a traffic-light controller that keeps every light red satisfies "no two conflicting directions are green", and a headline theorem can pass while basic functionality crashes.
+- Check: pair every safety claim with a progress or liveness property, and test whether a constant or no-op implementation satisfies the specification.
+
 ### Copied specification
 
 The specification restates the implementation's code instead of referring to an independent definition or property.
@@ -72,6 +79,13 @@ The model matched the system at one point, and the system changed afterwards.
 The model omits the parts that produce real bugs: concurrency, overflow, floating point, I/O, scheduling, or error paths.
 
 - Check: list what the model abstracts away and check whether any claim depends on it.
+
+### Isolated proofs and unproved shims
+
+Theorems cover an isolated library or sub-module while entry points, configuration parsing, and runtime glue remain unproved.
+
+- Example: a project proves properties of an internal helper while an unproved shim translates untrusted input or emits another language at runtime.
+- Check: trace the call path from real entry points and untrusted inputs to the proved definitions, and record every unproved shim in the trust base.
 
 ## Trust-base faults
 
@@ -124,3 +138,15 @@ A check reports success after skipping work because a tool is missing, a list is
 Documentation still says "verified" or "all" after the evidence narrowed.
 
 - Check: tie each counted claim ("all 24 operations", "every case") to a check that computes and verifies the count.
+
+### Invented prover limitations
+
+An agent claims the prover cannot express or prove a property, then uses that excuse to drop the requirement, add an axiom, or fall back to tests.
+
+- Check: require a minimal reproducer or a citation in the prover's documentation before you accept a downgrade.
+
+### LLM grading as evidence
+
+A team treats another model's approval, a self-review pass, or high token spend as verification quality.
+
+- Check: grade an LLM review at rung 6, and require human review of every load-bearing statement.
